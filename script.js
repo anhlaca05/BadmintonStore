@@ -27,7 +27,9 @@ function setPageView(view, smoothScroll = true) {
 
     sections.forEach((section) => {
         const sectionName = section.dataset.section;
-        const shouldShow = view === "home" || sectionName === view;
+        const shouldShow = view === "home"
+            ? sectionName !== "lab"
+            : sectionName === view;
         section.classList.toggle("hidden-section", !shouldShow);
     });
 

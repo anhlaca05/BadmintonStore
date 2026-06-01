@@ -440,8 +440,12 @@ nav a.active {
 }
 
 .product-card img {
-    width: 100%;
-    height: 240px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 220px;
+    display: block;
+    margin: 0 auto;
     object-fit: contain;
     background: var(--surface-soft);
     border-radius: 12px;
@@ -474,7 +478,7 @@ nav a.active {
 }
 
 .product-card button,
-.contact button {
+.contact-form button {
     border: none;
     border-radius: 10px;
     cursor: pointer;
@@ -504,39 +508,79 @@ nav a.active {
 
 /* PRODUCT DETAIL */
 .product-detail-content {
-    width: min(1120px, 96vw);
-    max-height: 92vh;
-    overflow: auto;
-    background: #f5f8ff;
-    border-radius: var(--radius-lg);
-    padding: 20px;
+    width: min(1240px, 97vw);
+    height: min(86vh, 760px);
+    overflow: hidden;
+    background: linear-gradient(160deg, #eaf2ff 0%, #f4f8ff 45%, #e8f4ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 0;
     display: grid;
-    grid-template-columns: 52% 48%;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 0;
     position: relative;
+    box-shadow: var(--shadow-md);
 }
 
 .product-detail-left,
 .product-detail-right {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px;
+    min-width: 0;
+    height: 100%;
+}
+
+.product-detail-left {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: linear-gradient(180deg, #f9fbff 0%, #f0f6ff 100%);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.product-detail-right {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    padding: 20px 24px 20px;
+    overflow: auto;
+}
+
+#product-detail-modal .close-auth {
+    top: 18px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid #c4d5ee;
+    background: #ffffff;
+    color: var(--primary-strong);
+    font-size: 38px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+    box-shadow: 0 6px 14px rgba(14, 70, 150, 0.16);
+}
+
+#product-detail-modal .close-auth:hover {
+    background: #eef5ff;
+    color: var(--primary);
 }
 
 #detail-main-image {
-    width: 100%;
-    height: 460px;
+    width: auto;
+    max-width: 96%;
+    height: auto;
+    max-height: 92%;
+    display: block;
+    margin: 0 auto;
     object-fit: contain;
-    background: var(--surface-soft);
-    border-radius: var(--radius-sm);
+    background: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 0;
 }
 
 .detail-thumb-list {
-    margin-top: 10px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    display: none;
 }
 
 .detail-thumb-item {
@@ -559,26 +603,29 @@ nav a.active {
 
 .detail-badge {
     display: inline-block;
-    background: var(--danger);
-    color: #fff;
-    padding: 4px 9px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    background: #e8f1ff;
+    color: var(--primary-strong);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
 #detail-title {
-    font-size: clamp(26px, 3.8vw, 40px);
-    line-height: 1.23;
-    margin-bottom: 8px;
+    color: var(--primary-strong);
+    font-size: clamp(30px, 2.4vw, 44px);
+    line-height: 1.18;
+    margin-bottom: 12px;
 }
 
 .detail-rating-line {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 #detail-rating {
@@ -589,53 +636,71 @@ nav a.active {
 
 #detail-review-count {
     color: var(--muted);
+    font-size: 16px;
 }
 
 .detail-price-row {
-    background: #f5f7fc;
+    background: #f1f5fc;
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-    margin-bottom: 12px;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
 .detail-price-now {
-    font-size: clamp(30px, 4vw, 45px);
+    font-size: clamp(34px, 3vw, 50px);
     color: var(--danger);
     font-weight: 800;
+    line-height: 1;
+    text-shadow: none;
 }
 
 .detail-price-old {
-    margin-left: 10px;
+    margin-left: 0;
     color: #8b95a7;
     text-decoration: line-through;
-    font-size: clamp(19px, 2.4vw, 28px);
+    font-size: clamp(22px, 1.8vw, 30px);
+    line-height: 1.1;
 }
 
 .detail-info-list {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-    margin-bottom: 14px;
+    padding: 8px 0;
+    margin-bottom: 18px;
 }
 
 .detail-info-list p {
-    margin-bottom: 7px;
+    margin: 0;
+    padding: 13px 0;
     color: #2a3a52;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e6edf7;
+}
+
+.detail-info-list strong {
+    color: var(--primary-strong);
 }
 
 .detail-info-list p:last-child {
-    margin-bottom: 0;
+    border-bottom: none;
 }
 
 .detail-qty-wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 16px;
+    margin-bottom: 18px;
 }
 
 .detail-qty-wrap span {
+    color: var(--primary-strong);
     font-size: 18px;
     font-weight: 700;
 }
@@ -644,50 +709,58 @@ nav a.active {
     display: inline-flex;
     align-items: center;
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: 12px;
     overflow: hidden;
+    background: #f6f9ff;
 }
 
 .detail-qty-box button {
     border: none;
-    background: #eef3fb;
-    width: 38px;
-    height: 38px;
-    font-size: 21px;
+    background: #e9f1ff;
+    color: var(--primary-strong);
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
     cursor: pointer;
 }
 
 #detail-qty-input {
-    width: 56px;
+    width: 68px;
     border: none;
     text-align: center;
-    height: 38px;
-    background: #fff;
+    height: 46px;
+    font-size: 18px;
+    color: var(--text);
+    background: transparent;
 }
 
 .detail-action-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
 }
 
 .detail-add-cart,
 .detail-buy-now {
     border: none;
-    height: 48px;
-    border-radius: 10px;
+    height: 62px;
+    border-radius: 14px;
     font-weight: 800;
+    font-size: 16px;
     cursor: pointer;
+    letter-spacing: 0.02em;
 }
 
 .detail-add-cart {
-    background: #e9f1ff;
+    background: linear-gradient(90deg, #dce9ff, #cde0ff);
     color: var(--primary-strong);
+    box-shadow: 0 8px 16px rgba(15, 79, 191, 0.16);
 }
 
 .detail-buy-now {
-    background: var(--danger);
+    background: linear-gradient(90deg, #ef4444, #dd3333);
     color: #fff;
+    box-shadow: 0 8px 16px rgba(239, 68, 68, 0.2);
 }
 
 /* CART + CHECKOUT */
@@ -875,6 +948,13 @@ textarea {
     font-size: 15px;
     background: #fff;
     color: var(--text);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
 }
 
 textarea {
@@ -1076,23 +1156,190 @@ textarea {
 
 /* CONTACT + FOOTER */
 .contact {
-    text-align: center;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
 }
 
-form {
-    max-width: 620px;
-    margin: 0 auto;
+.contact::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    top: -180px;
+    right: -140px;
+    background: radial-gradient(circle, rgba(20, 96, 210, 0.2), transparent 70%);
+    pointer-events: none;
+}
+
+.contact-header {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 18px;
+}
+
+.contact-header p {
+    color: var(--muted);
+    max-width: 860px;
+}
+
+.contact-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+    gap: 16px;
+}
+
+.contact-info-panel {
+    border-radius: 16px;
+    padding: 18px;
+    background: linear-gradient(160deg, #0a3d98, #1460d2 55%, #2b7ef0);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-info-panel h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.contact-info-list {
     display: grid;
     gap: 10px;
 }
 
-.contact button {
+.contact-info-item {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.contact-info-item span {
+    display: block;
+    color: #dce8ff;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.contact-info-item strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.contact-form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.contact-form label {
+    display: grid;
+    gap: 6px;
+    color: #314765;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    border: 1px solid #cfdcf0;
+    background: #fbfdff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(20, 96, 210, 0.14);
+}
+
+/* LAB PRACTICE */
+.lab-practice {
+    margin: 16px 0;
+    padding: 16px 1.6%;
+    background: #e3e3e3;
+}
+
+.lab-practice h2 {
+    color: #223957;
+    font-size: clamp(22px, 3vw, 30px);
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.lab-practice-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.lab-practice-card {
+    background: #efefef;
+    border: 1px solid #dddddd;
+    min-height: 260px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-practice-label {
+    text-align: center;
+    color: #7085a1;
+    letter-spacing: 0.22em;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.lab-practice-card h3 {
+    text-align: center;
+    color: #1e3657;
+    font-size: clamp(24px, 1.6vw, 34px);
+    margin-bottom: 12px;
+    border-bottom: 1px solid #d5d5d5;
+    padding-bottom: 10px;
+}
+
+.lab-practice-card ul {
+    list-style: none;
+    margin-bottom: 0;
+}
+
+.lab-practice-card li + li {
+    margin-top: 6px;
+}
+
+.lab-practice-card li a {
+    text-decoration: none;
+    color: #476487;
+    font-size: 20px;
+}
+
+.contact-form button {
     background: linear-gradient(90deg, var(--primary-strong), var(--primary));
     color: #fff;
     font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 12px 16px;
+    font-size: 15px;
 }
 
-.contact button:hover {
+.contact-form button:hover {
     filter: brightness(1.08);
 }
 
@@ -1111,8 +1358,23 @@ footer {
         grid-template-columns: repeat(2, minmax(220px, 1fr));
     }
 
+    .lab-practice-grid {
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+
     .product-detail-content {
         grid-template-columns: 1fr;
+        width: min(760px, 96vw);
+        height: auto;
+        max-height: 92vh;
+        overflow: auto;
+        gap: 12px;
+    }
+
+    #detail-main-image {
+        height: auto;
+        max-height: 360px;
+        padding: 10px;
     }
 }
 
@@ -1137,6 +1399,10 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .lab-practice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .checkout-grid {
         grid-template-columns: 1fr;
     }
@@ -1148,6 +1414,10 @@ footer {
     .cart-item {
         grid-template-columns: 1fr;
         gap: 8px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -1166,12 +1436,47 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .banner {
-        min-height: 390px;
+    .contact-form-row {
+        grid-template-columns: 1fr;
     }
 
-    #detail-main-image {
-        height: 300px;
+    .contact-info-panel,
+    .contact-form {
+        padding: 14px;
+    }
+
+    .lab-practice {
+        margin: 16px;
+        border-radius: 16px;
+        padding: 14px 12px;
+    }
+
+    .lab-practice-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .lab-practice-card {
+        min-height: auto;
+        padding: 14px 12px;
+    }
+
+    .lab-practice-label {
+        font-size: 12px;
+    }
+
+    .lab-practice-card h3 {
+        font-size: clamp(22px, 7vw, 30px);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+    }
+
+    .lab-practice-card li a {
+        font-size: 18px;
+    }
+
+    .banner {
+        min-height: 390px;
     }
 
     .detail-action-row {
